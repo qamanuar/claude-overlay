@@ -13,12 +13,34 @@ Go to [**Releases**](https://github.com/qamanuar/claude-overlay/releases/latest)
 
 The app isn't code-signed, so Windows shows "Windows protected your PC" the first time. Click **More info**, then **Run anyway**. The app then appears in the system tray (bottom right, maybe under the **^** arrow). Press **Ctrl+Shift+Space** to show or hide it.
 
+## Download (Mac)
+
+Go to [**Releases**](https://github.com/qamanuar/claude-overlay/releases/latest) and download the DMG for your Mac (Apple menu > **About This Mac**, then check **Chip**):
+
+- **Claude-Overlay-1.0.0-Mac-arm64.dmg**: Apple Silicon (M1, M2, M3, M4…)
+- **Claude-Overlay-1.0.0-Mac-x64.dmg**: Intel
+
+Open the DMG and drag **Claude Overlay** into **Applications**. The app isn't notarized by Apple, so the first time you open it macOS says it can't verify the app:
+
+1. Click **Done** (not Move to Trash).
+2. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to "Claude Overlay was blocked". Confirm with your password.
+
+(On macOS 14 or older you can instead right-click the app and choose **Open**.) Or run this once in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/Claude Overlay.app"
+```
+
+The app appears in the menu bar (top right), not the Dock. Press **Cmd+Shift+Space** to show or hide it.
+
 ## Video guides
 
-| 1. Install (32 s) | 2. How to use it (40 s) |
+| 1. Install on Windows (32 s) | 2. How to use it (40 s) |
 |---|---|
 | [![How to install Claude Overlay](videos/1-how-to-install.jpg)](videos/1-how-to-install.mp4) | [![How to use Claude Overlay](videos/2-how-to-use.jpg)](videos/2-how-to-use.mp4) |
 | [▶ Watch](videos/1-how-to-install.mp4) | [▶ Watch](videos/2-how-to-use.mp4) |
+
+The videos show Windows. On a Mac it works the same way: use **Cmd** where the video says **Ctrl**, and **Cmd+Ctrl+Shift+4** for screenshots.
 
 You can also download both videos from the [release page](https://github.com/qamanuar/claude-overlay/releases/latest).
 
@@ -49,7 +71,7 @@ npm start
 npm run build
 ```
 
-The DMG goes in `dist/`. It's unsigned, so the first time you open the app, right-click it and choose **Open**.
+This builds Apple Silicon and Intel DMGs in `dist/`. They're ad-hoc signed but not notarized: see [Download (Mac)](#download-mac) for how to open them.
 
 ## Windows
 

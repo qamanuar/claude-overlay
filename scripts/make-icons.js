@@ -2,6 +2,7 @@
 //   assets/iconTemplate(.png|@2x.png)  Mac menu bar: black on transparent (macOS tints it)
 //   assets/tray(.png|@2x.png)          Windows tray: orange, visible on light and dark taskbars
 //   assets/icon.png                    App/installer icon, 256x256
+//   assets/icon-mac.png                macOS app icon, 1024x1024 with Apple's margin
 // Shape: a chat bubble with a tail and three dots cut out.
 const fs = require('fs');
 const path = require('path');
@@ -83,14 +84,15 @@ function renderBubble(size, [r, g, b]) {
 }
 
 // App icon: white bubble on an orange rounded square.
-function renderAppIcon(size) {
+// pad: empty margin around the square in 0..16 units (macOS icons sit inside a ~10% margin).
+function renderAppIcon(size, pad = 0.5) {
   const square = (u, v) => {
-    const r = 3.5, lo = 0.5, hi = 15.5;
+    const lo = pad, hi = 16 - pad, r = 3.5 * (hi - lo) / 15;
     const cx = Math.min(Math.max(u, lo + r), hi - r), cy = Math.min(Math.max(v, lo + r), hi - r);
     return u >= lo && u <= hi && v >= lo && v <= hi && (u - cx) ** 2 + (v - cy) ** 2 <= r * r;
   };
   // Bubble shrunk to 62% and centered inside the square.
-  const k = 0.62, off = 8 - 8 * k;
+  const k = 0.62 * (16 - 2 * pad) / 15, off = 8 - 8 * k;
   const bubble = (u, v) => inside((u - off) / k, (v - off) / k + 0.4);
   return png(size, (x, y) => {
     const sq = coverage(size, square, x, y);
@@ -106,4 +108,5 @@ fs.writeFileSync(path.join(out, 'iconTemplate@2x.png'), renderBubble(32, [0, 0, 
 fs.writeFileSync(path.join(out, 'tray.png'), renderBubble(16, ORANGE));
 fs.writeFileSync(path.join(out, 'tray@2x.png'), renderBubble(32, ORANGE));
 fs.writeFileSync(path.join(out, 'icon.png'), renderAppIcon(256));
+fs.writeFileSync(path.join(out, 'icon-mac.png'), renderAppIcon(1024, 1.6));
 console.log('Wrote iconTemplate, tray and icon PNGs to assets/');

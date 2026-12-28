@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --mac dmg",
+    "build": "electron-builder --mac dmg --arm64 --x64",
     "build:win": "electron-builder --win nsis portable --x64",
     "icons": "node scripts/make-icons.js"
   },
@@ -25,7 +25,11 @@
         "LSUIElement": true,
         "NSMicrophoneUsageDescription": "Claude can use the microphone for voice input.",
         "NSCameraUsageDescription": "Claude can use the camera when you attach a photo."
-      }
+      },
+      "icon": "assets/icon-mac.png",
+      "identity": "-",
+      "artifactName": "Claude-Overlay-${version}-Mac-${arch}.${ext}",
+      "hardenedRuntime": false
     },
     "win": {
       "icon": "assets/icon.png",
@@ -42,6 +46,9 @@
     },
     "portable": {
       "artifactName": "Claude-Overlay-Portable-${version}.${ext}"
+    },
+    "dmg": {
+      "title": "Claude Overlay"
     }
   },
   "devDependencies": {
