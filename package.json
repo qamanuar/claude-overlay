@@ -1,0 +1,51 @@
+{
+  "name": "claude-overlay",
+  "productName": "Claude Overlay",
+  "version": "1.0.0",
+  "description": "claude.ai in a floating window from the macOS menu bar or Windows tray",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac dmg",
+    "build:win": "electron-builder --win nsis portable --x64",
+    "icons": "node scripts/make-icons.js"
+  },
+  "build": {
+    "appId": "local.claude-overlay",
+    "productName": "Claude Overlay",
+    "files": [
+      "main.js",
+      "assets/**"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSMicrophoneUsageDescription": "Claude can use the microphone for voice input.",
+        "NSCameraUsageDescription": "Claude can use the camera when you attach a photo."
+      }
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Claude-Overlay-Setup-${version}.${ext}",
+      "shortcutName": "Claude Overlay"
+    },
+    "portable": {
+      "artifactName": "Claude-Overlay-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.0",
+    "electron-builder": "^26.18.0"
+  }
+}
