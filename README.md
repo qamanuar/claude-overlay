@@ -13,6 +13,15 @@ Go to [**Releases**](https://github.com/qamanuar/claude-overlay/releases/latest)
 
 The app isn't code-signed, so Windows shows "Windows protected your PC" the first time. Click **More info**, then **Run anyway**. The app then appears in the system tray (bottom right, maybe under the **^** arrow). Press **Ctrl+Shift+Space** to show or hide it.
 
+## Video guides
+
+| 1. Install (32 s) | 2. How to use it (40 s) |
+|---|---|
+| [![How to install Claude Overlay](videos/1-how-to-install.jpg)](videos/1-how-to-install.mp4) | [![How to use Claude Overlay](videos/2-how-to-use.jpg)](videos/2-how-to-use.mp4) |
+| [▶ Watch](videos/1-how-to-install.mp4) | [▶ Watch](videos/2-how-to-use.mp4) |
+
+You can also download both videos from the [release page](https://github.com/qamanuar/claude-overlay/releases/latest).
+
 ## Run
 
 ```sh
